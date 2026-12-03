@@ -42,8 +42,13 @@ body {
     flex: 1;
     padding: 30px;
 }
-.guest-banner + .main-content {
-    padding-top: 56px;
+.navbar.fixed-top ~ .main-content {
+    padding-top: 92px;
+}
+
+/* Khi có thanh chế độ khách (sticky bên dưới navbar) thì chừa thêm chỗ cho nó */
+.navbar.fixed-top ~ .guest-banner + .main-content {
+    padding-top: 90px;
 }
 .navbar {
     background: rgba(5, 13, 26, 0.88);
