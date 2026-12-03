@@ -42,7 +42,9 @@ body {
     flex: 1;
     padding: 30px;
 }
-
+.guest-banner + .main-content {
+    padding-top: 56px;
+}
 .navbar {
     background: rgba(5, 13, 26, 0.88);
     border-bottom: 1px solid rgba(126, 172, 211, 0.14);
