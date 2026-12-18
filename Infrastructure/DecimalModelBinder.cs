@@ -106,6 +106,10 @@ namespace FinanceSystem.Infrastructure
         {
             if (context == null) throw new ArgumentNullException(nameof(context));
 
+            // Thuộc tính đã chỉ định binder riêng bằng [ModelBinder] (ví dụ ô lãi suất %)
+            if (context.Metadata.BinderType != null || context.BindingInfo?.BinderType != null)
+                return null;
+
             var type = context.Metadata.ModelType;
             if (type == typeof(decimal) || type == typeof(decimal?))
                 return new DecimalModelBinder();

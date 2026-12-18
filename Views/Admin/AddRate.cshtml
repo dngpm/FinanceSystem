@@ -57,10 +57,11 @@
                         <div class="mb-4">
                             <label class="form-label fw-bold">Lãi suất (%/năm) <span class="text-danger">*</span></label>
                             <div class="input-group input-group-lg">
-                                <input type="number" name="AnnualRatePercent" class="form-control"
-                                       step="0.01" min="0" max="100" placeholder="VD: 5.5" required />
+                                <input type="text" name="AnnualRatePercent" class="form-control"
+                                       data-percent-input="true" placeholder="VD: 5,5" required />
                                 <span class="input-group-text">%/năm</span>
                             </div>
+                            <div class="form-text">Chỉ nhập số, dùng dấu phẩy (,) cho số thập phân. Ví dụ: 5 hoặc 5,5.</div>
                         </div>
 
                         <div class="mb-4">

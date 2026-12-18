@@ -1,4 +1,5 @@
 using FinanceSystem.Data;
+using FinanceSystem.Infrastructure;
 using FinanceSystem.Models.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -335,10 +336,15 @@ namespace FinanceSystem.Controllers
         // POST /Admin/EditRate/{id}
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> EditRate(Guid id, decimal annualRatePercent, string note)
+        public async Task<IActionResult> EditRate(Guid id,
+            [ModelBinder(typeof(PercentRateModelBinder))] decimal annualRatePercent, string note)
         {
             var rate = await _db.InterestRateTables.FindAsync(id);
             if (rate == null) return NotFound();
+
+            // Sai định dạng (ví dụ 5.5 hoặc có chữ) thì dừng, tránh lưu nhầm giá trị 0
+            if (!ModelState.IsValid)
+                return View(rate);
 
             if (annualRatePercent < 0 || annualRatePercent > 100)
             {

@@ -129,10 +129,11 @@
                                     <input asp-for="AnnualInterestRate"
                                            id="AnnualInterestRate"
                                            class="form-control form-control-lg"
-                                           placeholder="Ví dụ: 5" />
+                                           placeholder="Ví dụ: 5"
+                                           data-percent-input="true" />
                                     <span class="input-group-text">%/năm</span>
                                 </div>
-                                <div class="form-text">Nhập số nguyên hoặc thập phân, ví dụ 5 hoặc 5.5.</div>
+                                <div class="form-text">Chỉ nhập số, dùng dấu phẩy (,) cho số thập phân. Ví dụ: 5 hoặc 5,5.</div>
                                 <span asp-validation-for="AnnualInterestRate" class="text-danger"></span>
                             </div>
                         </div>
@@ -184,18 +185,20 @@
                                 <label asp-for="DemandInterestRate" class="form-label fw-bold">
                                     Lãi suất không kỳ hạn
                                     <span class="help-dot" data-bs-toggle="tooltip"
-                                          title="Lãi suất áp dụng khi rút trước hạn, thường chỉ 0.1–0.2%/năm. Dùng để tính thiệt hại nếu rút sớm.">?</span>
+                                          title="Lãi suất áp dụng khi rút trước hạn, thường chỉ 0,1–0,2%/năm. Dùng để tính thiệt hại nếu rút sớm.">?</span>
                                 </label>
                                 <div class="input-group">
                                     <input asp-for="DemandInterestRate"
                                            id="DemandInterestRate"
                                            class="form-control form-control-lg"
-                                           placeholder="Ví dụ: 0.1" />
+                                           placeholder="Ví dụ: 0,1"
+                                           data-percent-input="true" />
                                     <span class="input-group-text">%/năm</span>
                                 </div>
                                 <div class="form-text">
-                                    Lãi áp dụng khi rút trước hạn. Thường 0.1%/năm.
+                                    Lãi áp dụng khi rút trước hạn. Thường 0,1%/năm.
                                 </div>
+                                <span asp-validation-for="DemandInterestRate" class="text-danger"></span>
                             </div>
                         </div>
 
@@ -290,7 +293,7 @@
             const demandRate = document.getElementById("DemandInterestRate");
             if (demandRate) {
                 demandRate.addEventListener("focus", function () {
-                    if (parseFloat(this.value) === 0.1 || this.value === "0" || this.value === "0.00") this.value = "";
+                    if (this.value === "0,1" || this.value === "0") this.value = "";
                 });
             }
 
@@ -307,7 +310,7 @@
                     if (paymentType) paymentType.value = "0";
                     const depositDate = document.querySelector('[name="DepositDate"]');
                     if (depositDate) depositDate.value = new Date().toISOString().split('T')[0];
-                    if (demandRate) demandRate.value = "0.1";
+                    if (demandRate) demandRate.value = "0,1";
                 });
             }
 
