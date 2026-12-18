@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using FinanceSystem.Infrastructure;
+using Microsoft.AspNetCore.Mvc;
 
 namespace FinanceSystem.Models.Entities
 {
@@ -30,6 +32,7 @@ namespace FinanceSystem.Models.Entities
         /// <summary>Lãi suất %/năm, lưu dạng thập phân VD: 5.2 = 5.2%/năm</summary>
         [Required]
         [Range(0, 100)]
+        [ModelBinder(typeof(PercentRateModelBinder))]
         public decimal AnnualRatePercent { get; set; }
 
         /// <summary>Ghi chú thêm (ưu đãi, điều kiện...)</summary>

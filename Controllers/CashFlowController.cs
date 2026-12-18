@@ -1,4 +1,5 @@
 ﻿using FinanceSystem.Data;
+using FinanceSystem.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using FinanceSystem.Models.Entities;
 using FinanceSystem.Models.Services;
@@ -25,7 +26,8 @@ namespace FinanceSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Dashboard(List<CashFlowEntry> entries, decimal initialInvestment, decimal discountRate)
+        public async Task<IActionResult> Dashboard(List<CashFlowEntry> entries, decimal initialInvestment,
+            [ModelBinder(typeof(PercentRateModelBinder))] decimal discountRate)
         {
             NormalizeRateInput(ref discountRate);
 
@@ -49,7 +51,10 @@ namespace FinanceSystem.Controllers
             if (initialInvestment < 0)
                 ModelState.AddModelError(nameof(initialInvestment), "Vốn đầu tư ban đầu không được âm.");
 
-            if (discountRate <= 0 || discountRate > 1)
+            // Nếu ô lãi suất đã báo sai định dạng thì không báo thêm lỗi khoảng giá trị
+            bool rateFormatError = ModelState.TryGetValue(nameof(discountRate), out var rateState)
+                                   && rateState.Errors.Count > 0;
+            if (!rateFormatError && (discountRate <= 0 || discountRate > 1))
                 ModelState.AddModelError(nameof(discountRate), "Lãi suất chiết khấu phải trong khoảng 0% đến 100%.");
 
             if (!ModelState.IsValid)
@@ -160,8 +165,8 @@ namespace FinanceSystem.Controllers
 
         private static void NormalizeRateInput(ref decimal discountRate)
         {
-            if (discountRate > 1m)
-                discountRate /= 100m;
+            // Ô nhập luôn là %/kỳ (10 nghĩa là 10%); engine dùng 0.10. Luôn chia 100, không đoán.
+            discountRate /= 100m;
         }
 
         private static decimal CalculatePresentValue(List<decimal> cashFlows, decimal discountRate)

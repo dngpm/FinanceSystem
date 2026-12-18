@@ -123,12 +123,13 @@
                                     <input asp-for="AnnualInterestRate"
                                            class="form-control form-control-lg"
                                            placeholder="Ví dụ: 8"
+                                           data-percent-input="true"
                                            required
                                            oninvalid="this.setCustomValidity('Vui lòng nhập lãi suất hằng năm')"
                                            oninput="this.setCustomValidity('')" />
                                     <span class="input-group-text">%/năm</span>
                                 </div>
-                                <div class="form-text">Đây là lãi suất niêm yết. Kết quả có thể hiện lãi suất thực tế nếu có phí.</div>
+                                <div class="form-text">Chỉ nhập số, dùng dấu phẩy (,) cho số thập phân. Ví dụ: 8 hoặc 8,5. Kết quả có thể hiện lãi suất thực tế nếu có phí.</div>
                                 <span asp-validation-for="AnnualInterestRate" class="text-danger"></span>
                             </div>
                         </div>

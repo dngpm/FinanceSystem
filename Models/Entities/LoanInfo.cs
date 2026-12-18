@@ -1,4 +1,7 @@
 ﻿
+using FinanceSystem.Infrastructure;
+using Microsoft.AspNetCore.Mvc;
+
 namespace FinanceSystem.Models.Entities
 {
     public class LoanInfo
@@ -10,6 +13,7 @@ namespace FinanceSystem.Models.Entities
         public DateTime CalculatedAt { get; set; } = DateTime.Now;
 
         public decimal Principal { get; set; }
+        [ModelBinder(typeof(PercentRateModelBinder))]
         public decimal AnnualInterestRate { get; set; }
 
         // Số kỳ vay (tháng / quý / năm tùy TermUnit)

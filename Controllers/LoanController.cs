@@ -235,9 +235,9 @@ namespace FinanceSystem.Controllers
 
         private static void NormalizeRateInput(LoanInfo loan)
         {
-            // Người dùng thường nhập 8 để chỉ 8%/năm; engine tài chính dùng 0.08.
-            if (loan.AnnualInterestRate > 1m)
-                loan.AnnualInterestRate /= 100m;
+            // Ô nhập luôn là %/năm (8 nghĩa là 8%); engine tài chính dùng 0.08.
+            // Luôn chia 100, không đoán theo độ lớn của số.
+            loan.AnnualInterestRate /= 100m;
         }
 
         private static LoanInfo CloneLoan(LoanInfo src, RepaymentMethod? method = null) => new()

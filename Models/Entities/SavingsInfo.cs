@@ -1,4 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using FinanceSystem.Infrastructure;
+using Microsoft.AspNetCore.Mvc;
 
 public class SavingsInfo
 {
@@ -15,6 +17,7 @@ public class SavingsInfo
 
     [Required]
     [Range(0, double.MaxValue, ErrorMessage = "Lãi suất năm không được âm")]
+    [ModelBinder(typeof(PercentRateModelBinder))]
     public decimal AnnualInterestRate { get; set; } // Lãi suất năm (%)
 
     [Required]
@@ -30,6 +33,7 @@ public class SavingsInfo
     // EndOfTerm | Monthly | Quarterly | Compound (gộp gốc)
 
     [Range(0, double.MaxValue, ErrorMessage = "Lãi suất không kỳ hạn không được âm")]
+    [ModelBinder(typeof(PercentRateModelBinder))]
     public decimal DemandInterestRate { get; set; } = 0.1m; // mặc định 0.1%/năm
 
     // Rút trước hạn (nullable = không rút sớm)

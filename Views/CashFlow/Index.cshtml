@@ -144,8 +144,10 @@
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-bold">Lãi suất chiết khấu (%/kỳ)</label>
-                        <input name="discountRate" class="form-control" type="number" min="0.01" max="100" step="0.01" value="10" placeholder="Ví dụ: 10" />
-                        <div class="form-text">Hệ thống dùng lãi suất này để quy đổi giá trị hiện tại và tương lai.</div>
+                        <input name="discountRate" class="form-control" type="text" data-percent-input="true"
+                               value="@(ViewContext.ModelState["discountRate"]?.AttemptedValue ?? "10")" placeholder="Ví dụ: 10" />
+                        <div class="form-text">Chỉ nhập số, dùng dấu phẩy (,) cho số thập phân. Ví dụ: 10 hoặc 10,5. Hệ thống dùng lãi suất này để quy đổi giá trị hiện tại và tương lai.</div>
+                        @Html.ValidationMessage("discountRate", new { @class = "text-danger" })
                     </div>
                 </div>
 
